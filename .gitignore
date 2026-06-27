@@ -1,0 +1,11 @@
+/target
+Cargo.lock
+*.iml
+.idea
+.vscode
+target
+.nvim
+.env
+gen/
+static/
+node_modules/

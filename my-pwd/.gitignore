@@ -6,3 +6,6 @@ Cargo.lock
 target
 .nvim
 .env
+gen/
+static/
+node_modules/
