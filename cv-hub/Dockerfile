@@ -1,5 +1,5 @@
 # ── Stage 1: Build frontend ──────────────────────────────────────────────────
-FROM node:20-slim AS frontend-build
+FROM node:26-slim AS frontend-build
 
 WORKDIR /app/frontend
 
@@ -14,7 +14,7 @@ RUN npm run build
 
 
 # ── Stage 2: Final image ────────────────────────────────────────────────────
-FROM node:20-slim
+FROM node:26-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         python3 \
