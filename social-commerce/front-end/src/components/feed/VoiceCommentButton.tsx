@@ -82,7 +82,7 @@ export default function VoiceCommentButton({
                         initial={{opacity: 0, y: 10}}
                         animate={{opacity: 1, y: 0}}
                         exit={{opacity: 0, y: 10}}
-                        className="bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-2 max-w-[80vw] shadow-lg"
+                        className="bg-white/95 backdrop-blur-xs rounded-2xl px-4 py-2 max-w-[80vw] shadow-lg"
                     >
                         <p className="text-gray-800 text-sm">
                             {displayText || (
@@ -118,7 +118,7 @@ export default function VoiceCommentButton({
                 className={`
           relative w-14 h-14 rounded-full flex items-center justify-center
           transition-colors select-none touch-none
-          ${isHolding ? "bg-red-500" : "bg-white/20 backdrop-blur-sm"}
+          ${isHolding ? "bg-red-500" : "bg-white/20 backdrop-blur-xs"}
           ${disabled || isSending ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
         `}
                 whileHover={{scale: disabled ? 1 : 1.05}}

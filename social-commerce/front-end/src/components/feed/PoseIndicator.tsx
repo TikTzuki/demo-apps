@@ -34,7 +34,7 @@ export default function PoseIndicator({
                 animate={{opacity: 1, scale: 1}}
                 exit={{opacity: 0, scale: 0.8}}
                 onClick={onEnableClick}
-                className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
+                className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/20 backdrop-blur-xs hover:bg-white/30 transition-colors"
                 title="Enable gesture control"
             >
                 <Camera className="w-4 h-4 text-white"/>
@@ -49,7 +49,7 @@ export default function PoseIndicator({
             <motion.div
                 initial={{opacity: 0, scale: 0.8}}
                 animate={{opacity: 1, scale: 1}}
-                className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-500/30 backdrop-blur-sm"
+                className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-500/30 backdrop-blur-xs"
                 title="Camera permission denied"
             >
                 <CameraOff className="w-4 h-4 text-red-300"/>
@@ -72,7 +72,7 @@ export default function PoseIndicator({
                     initial={{opacity: 0, scale: 0.8}}
                     animate={{opacity: 1, scale: 1}}
                     exit={{opacity: 0, scale: 0.8}}
-                    className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/20 backdrop-blur-sm"
+                    className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/20 backdrop-blur-xs"
                     title={isActive ? "Gesture control active" : isLoading ? "Loading..." : "Gesture control paused"}
                 >
                     <Camera className="w-4 h-4 text-white"/>

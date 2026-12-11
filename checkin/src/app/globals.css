@@ -1,6 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-ink: #0c0c0e;
+  --color-ink-raised: #18181b;
+  --color-ink-sunken: #141416;
+  --color-ink-line: #27272a;
+  --color-ink-edge: #3f3f46;
+
+  --color-checkin: #10b981;
+  --color-checkout: #f59e0b;
+  --color-overnight: #6366f1;
+  --color-danger: #ef4444;
+
+  --animate-flash-in: flashIn 0.45s ease-out;
+  --animate-rise: rise 0.35s ease-out both;
+  --animate-sweep: sweep 3s linear forwards;
+  --animate-pulse-dot: pulseDot 2s ease-in-out infinite;
+
+  @keyframes flashIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    60% {
+      transform: scale(1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes rise {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes sweep {
+    0% {
+      width: 100%;
+    }
+    100% {
+      width: 0%;
+    }
+  }
+  @keyframes pulseDot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 /*
  * The kiosk is the default surface: a wall-mounted tablet read from across a

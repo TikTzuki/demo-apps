@@ -55,7 +55,7 @@ export function ActionModal({
 
     return (
         <div className="fixed inset-0 z-50 grid place-items-center p-5">
-            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose}/>
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-xs" onClick={onClose}/>
 
             <div className={cn(
                 "relative z-10 w-full max-w-md rounded-2xl border-2 bg-ink-raised p-7 animate-flash-in",

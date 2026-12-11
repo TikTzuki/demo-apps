@@ -43,10 +43,10 @@ export default function CommentsList({comments, isLoading}: CommentsListProps) {
                         animate={{opacity: 1, x: 0}}
                         exit={{opacity: 0, x: 20}}
                         layout
-                        className="flex items-start gap-2 bg-black/20 backdrop-blur-sm rounded-lg px-3 py-2"
+                        className="flex items-start gap-2 bg-black/20 backdrop-blur-xs rounded-lg px-3 py-2"
                     >
                         <div
-                            className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                            className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
               <span className="text-white text-xs font-bold">
                 {comment.creator.charAt(1).toUpperCase()}
               </span>
@@ -60,7 +60,7 @@ export default function CommentsList({comments, isLoading}: CommentsListProps) {
                   {formatTime(comment.created_at)}
                 </span>
                             </div>
-                            <p className="text-white text-sm break-words">{comment.content}</p>
+                            <p className="text-white text-sm wrap-break-word">{comment.content}</p>
                         </div>
                     </motion.div>
                 ))}

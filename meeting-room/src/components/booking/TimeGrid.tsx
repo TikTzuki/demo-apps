@@ -218,7 +218,7 @@ export function TimeGrid({
                     {Array.from({length: TOTAL_SLOTS}, (_, i) => (
                         <div
                             key={`label-${i}`}
-                            className="flex-shrink-0 border-r border-gray-100 py-1.5 text-center dark:border-gray-800"
+                            className="shrink-0 border-r border-gray-100 py-1.5 text-center dark:border-gray-800"
                             style={{width: `${(1 / TOTAL_SLOTS) * 100}%`}}
                         >
                             {i % 2 === 0 ? (
@@ -250,7 +250,7 @@ export function TimeGrid({
                                 disabled={isDisabled}
                                 onClick={() => !isDisabled && handleSlotTap(i)}
                                 className={cn(
-                                    "relative h-full flex-shrink-0 border-r border-gray-100 transition-colors dark:border-gray-800",
+                                    "relative h-full shrink-0 border-r border-gray-100 transition-colors dark:border-gray-800",
                                     isBooked
                                         ? "cursor-not-allowed bg-teal-100 dark:bg-teal-900/40"
                                         : isPast

@@ -74,7 +74,7 @@ export default function TeamPage() {
     if (isLoading || !board) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <div className="h-8 w-40 rounded bg-ink-line animate-pulse"/>
+                <div className="h-8 w-40 rounded-sm bg-ink-line animate-pulse"/>
             </div>
         );
     }
