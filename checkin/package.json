@@ -42,7 +42,7 @@
     "tailwindcss": "^3.4.0",
     "typescript": "^5.9.3",
     "xlsx": "^0.18.5",
-    "zod": "^3.24.0"
+    "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/bcryptjs": "^3.0.0",
