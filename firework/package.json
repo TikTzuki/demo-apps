@@ -37,7 +37,7 @@
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
     "tsup": "^9.0.0",
-    "typescript": "~6.0.0"
+    "typescript": "~7.0.0"
   },
   "repository": {
     "type": "git",
