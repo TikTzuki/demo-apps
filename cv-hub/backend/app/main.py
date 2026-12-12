@@ -9,7 +9,9 @@ from sqlalchemy.orm import Session
 logger = logging.getLogger(__name__)
 
 from app.auth import require_admin_key
-from app.database import engine, SessionLocal, Base, apply_inline_migrations
+from app.config import settings
+from app.database import SessionLocal
+from app.migrate import assert_at_head, migrate
 from app.models import Department
 from app.routers import departments, jds, cvs, reviews, sheets
 
@@ -27,9 +29,17 @@ def seed_departments(db: Session) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: create tables, apply column additions, seed data
-    Base.metadata.create_all(bind=engine)
-    apply_inline_migrations()
+    # Startup: bring the schema to the latest revision (or, where a Kubernetes Job already did
+    # that, check it), then seed data. Schema changes live in migrations/versions/, never here.
+    if settings.MIGRATE_ON_STARTUP:
+        # uvicorn only configures its own loggers; without this the migration runs silently.
+        if not logging.getLogger().handlers:
+            logging.basicConfig(level=logging.WARNING, format="%(levelname)s:     %(name)s: %(message)s")
+        for name in ("cvhub.migrate", "alembic.runtime.migration"):
+            logging.getLogger(name).setLevel(logging.INFO)
+        migrate()
+    else:
+        assert_at_head()
     db = SessionLocal()
     try:
         seed_departments(db)

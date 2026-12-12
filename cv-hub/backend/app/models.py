@@ -71,7 +71,9 @@ class CV(Base):
     )
     file_path = Column(String(500), nullable=False)
     extracted_text = Column(Text, nullable=True)
-    status = Column(String(20), default="pending", nullable=False)  # pending, passed, failed
+    status = Column(  # pending, passed, failed
+        String(20), default="pending", server_default="pending", nullable=False
+    )
     status_updated_at = Column(
         DateTime, default=lambda: datetime.now(timezone.utc), nullable=True
     )

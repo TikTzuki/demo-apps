@@ -22,6 +22,12 @@ class Settings(BaseSettings):
     # the SQLite database and uploads live inside it.
     CVHUB_DATA_DIR: str = ""
 
+    # Run the schema migrations when the app starts (app/migrate.py). Right for the desktop
+    # build and docker-compose, where nothing else would. Kubernetes sets it to false and
+    # migrates in an Argo CD PreSync Job instead; the app then only checks the database is
+    # already at the latest revision and refuses to start otherwise.
+    MIGRATE_ON_STARTUP: bool = True
+
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",

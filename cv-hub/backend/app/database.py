@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, event, inspect, text
+from sqlalchemy import MetaData, create_engine, event
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 from app.config import settings
@@ -22,7 +22,18 @@ if _is_sqlite:
         cursor.close()
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
+
+# Constraint names follow Postgres's own defaults, so the databases create_all built before
+# Alembic already carry exactly these names: adopting them renames nothing, and later
+# migrations can drop a constraint by a name that exists everywhere.
+NAMING_CONVENTION = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "%(table_name)s_%(column_0_name)s_key",
+    "ck": "%(table_name)s_%(constraint_name)s_check",
+    "fk": "%(table_name)s_%(column_0_name)s_fkey",
+    "pk": "%(table_name)s_pkey",
+}
+Base = declarative_base(metadata=MetaData(naming_convention=NAMING_CONVENTION))
 
 
 def get_db():
@@ -31,38 +42,3 @@ def get_db():
         yield db
     finally:
         db.close()
-
-
-# Columns added after the initial schema. Each entry: (table, column, ddl-type).
-# Applied idempotently on startup by checking the live schema first, so this
-# works on both Postgres (existing deployments) and SQLite (desktop build) —
-# SQLite has no `ADD COLUMN IF NOT EXISTS`.
-_INLINE_COLUMN_ADDITIONS = [
-    ("departments", "sheet_id", "VARCHAR(100)"),
-    ("departments", "last_synced_at", "TIMESTAMP"),
-    ("cvs", "status_updated_at", "TIMESTAMP"),
-    ("cvs", "last_synced_at", "TIMESTAMP"),
-]
-
-
-def apply_inline_migrations() -> None:
-    """Add new columns to existing tables if they are missing."""
-    inspector = inspect(engine)
-    existing_tables = set(inspector.get_table_names())
-
-    pending = []
-    for table, column, ddl_type in _INLINE_COLUMN_ADDITIONS:
-        if table not in existing_tables:
-            continue
-        columns = {col["name"] for col in inspector.get_columns(table)}
-        if column not in columns:
-            pending.append((table, column, ddl_type))
-
-    if not pending:
-        return
-
-    with engine.begin() as conn:
-        for table, column, ddl_type in pending:
-            conn.execute(
-                text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl_type}")
-            )
