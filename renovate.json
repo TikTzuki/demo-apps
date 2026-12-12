@@ -6,6 +6,12 @@
       "description": "Six small apps, ~20 majors pending (React, TypeScript, Tailwind, Node...): list them on the Dependency Dashboard instead of opening PRs",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "TypeScript 7 has no JS compiler API: Next 15 stops resolving @/ aliases (cv-hub), tsup can't load tsconfig (firework), typescript-eslint supports <6.1 only (social-commerce). Held at 6.x there until the tools catch up (see PR #29); checkin and meeting-room run 7.",
+      "matchPackageNames": ["typescript"],
+      "matchFileNames": ["cv-hub/frontend/package.json", "firework/package.json", "social-commerce/front-end/package.json"],
+      "allowedVersions": "<7"
     }
   ]
 }
