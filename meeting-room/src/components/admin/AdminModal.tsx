@@ -83,7 +83,7 @@ export function AdminModal({isOpen, onClose}: AdminModalProps) {
                     onChange={(e) => setSecret(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleLogin()}
                     placeholder={t("admin.placeholder")}
-                    className="mb-3 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
+                    className="mb-3 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-hidden focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
                     autoFocus
                 />
 

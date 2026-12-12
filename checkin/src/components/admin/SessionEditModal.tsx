@@ -85,7 +85,7 @@ export function SessionEditModal({
 
     return (
         <div className="fixed inset-0 z-50 grid place-items-center p-5">
-            <div className="absolute inset-0 bg-zinc-900/50 backdrop-blur-sm" onClick={onClose}/>
+            <div className="absolute inset-0 bg-zinc-900/50 backdrop-blur-xs" onClick={onClose}/>
 
             <div className="relative z-10 w-full max-w-lg rounded-xl bg-white shadow-2xl overflow-hidden">
                 <div className="px-5 py-4 border-b border-zinc-200 flex items-start gap-3">

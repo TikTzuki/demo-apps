@@ -75,7 +75,7 @@ export function CreateOrgForm({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t("admin.orgName")}
-                    className="mb-3 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
+                    className="mb-3 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-hidden focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
                     autoFocus
                 />
 
@@ -89,7 +89,7 @@ export function CreateOrgForm({
                         value={tag}
                         onChange={(e) => handleTagChange(e.target.value)}
                         placeholder={t("admin.orgTag")}
-                        className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-8 pr-4 text-sm text-gray-900 outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
+                        className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-8 pr-4 text-sm text-gray-900 outline-hidden focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
                     />
                 </div>
 
@@ -98,7 +98,7 @@ export function CreateOrgForm({
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder={t("admin.orgDesc")}
                     rows={2}
-                    className="mb-3 w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
+                    className="mb-3 w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-hidden focus:border-gray-400 focus:ring-2 focus:ring-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-gray-500 dark:focus:ring-gray-700"
                 />
 
                 {error && (

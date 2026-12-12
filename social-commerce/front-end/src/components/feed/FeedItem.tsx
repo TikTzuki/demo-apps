@@ -66,7 +66,7 @@ export default function FeedItem({item, isActive, dogId, onDogChange}: FeedItemP
 
     return (
         <div
-            className="relative w-full h-screen snap-start snap-always flex-shrink-0"
+            className="relative w-full h-screen snap-start snap-always shrink-0"
             style={{backgroundColor: item.background_color}}
         >
             <SpeechBubble
@@ -89,7 +89,7 @@ export default function FeedItem({item, isActive, dogId, onDogChange}: FeedItemP
             </div>
 
             {/* Bottom content */}
-            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/50 to-transparent">
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-linear-to-t from-black/50 to-transparent">
                 {/* Comments list */}
                 <div className="mb-4">
                     <CommentsList comments={comments} isLoading={commentsLoading}/>
@@ -98,7 +98,7 @@ export default function FeedItem({item, isActive, dogId, onDogChange}: FeedItemP
                 {/* Creator info */}
                 <div className="flex items-center gap-2 mb-3">
                     <div
-                        className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                        className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center">
             <span className="text-white text-lg font-bold">
               {item.creator.charAt(1).toUpperCase()}
             </span>

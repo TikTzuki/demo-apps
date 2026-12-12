@@ -31,7 +31,7 @@ interface UseGestureControlReturn {
     /** Stop detection */
     stopDetection: () => void;
     /** Video element ref to attach to hidden video */
-    videoRef: React.RefObject<HTMLVideoElement>;
+    videoRef: React.RefObject<HTMLVideoElement | null>;
 }
 
 // Gestures that trigger scroll down (next feed) - hand up = scroll to next

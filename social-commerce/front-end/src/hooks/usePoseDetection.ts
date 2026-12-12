@@ -26,7 +26,7 @@ interface UsePoseDetectionReturn extends PoseDetectionState {
     /** Stop pose detection */
     stopDetection: () => void;
     /** Canvas ref for drawing pose overlay */
-    canvasRef: React.RefObject<HTMLCanvasElement>;
+    canvasRef: React.RefObject<HTMLCanvasElement | null>;
 }
 
 // Threshold for position comparisons

@@ -33,7 +33,7 @@ export function Field({label, hint, children}: { label: string; hint?: string; c
 // h-10 matches Button, so a control and its button line up on the same row.
 export const inputClass =
     "h-10 px-3 border border-zinc-300 rounded-lg bg-white text-sm text-zinc-900 " +
-    "focus:border-zinc-900 focus:outline-none placeholder:text-zinc-400";
+    "focus:border-zinc-900 focus:outline-hidden placeholder:text-zinc-400";
 
 export function Button({
                            variant = "secondary", className, ...props

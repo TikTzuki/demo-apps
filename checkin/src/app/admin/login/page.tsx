@@ -58,7 +58,7 @@ function LoginForm() {
                         <input
                             type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                             required autoComplete="username"
-                            className={`${inputClass} !bg-ink !border-ink-edge !text-zinc-50 h-12 focus:!border-checkout`}
+                            className={`${inputClass} bg-ink! border-ink-edge! text-zinc-50! h-12 focus:border-checkout!`}
                         />
                     </label>
 
@@ -67,7 +67,7 @@ function LoginForm() {
                         <input
                             type="password" value={password} onChange={(e) => setPassword(e.target.value)}
                             required autoComplete="current-password"
-                            className={`${inputClass} !bg-ink !border-ink-edge !text-zinc-50 h-12 focus:!border-checkout`}
+                            className={`${inputClass} bg-ink! border-ink-edge! text-zinc-50! h-12 focus:border-checkout!`}
                         />
                     </label>
 

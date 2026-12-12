@@ -64,7 +64,7 @@ export function PoseDemo() {
                     {/* Instructions and history */}
                     <div className="space-y-6">
                         {/* Supported gestures */}
-                        <div className="bg-white rounded-lg p-4 shadow">
+                        <div className="bg-white rounded-lg p-4 shadow-sm">
                             <h2 className="font-semibold text-gray-800 mb-3">
                                 Supported Gestures
                             </h2>
@@ -98,7 +98,7 @@ export function PoseDemo() {
                         </div>
 
                         {/* Gesture history */}
-                        <div className="bg-white rounded-lg p-4 shadow">
+                        <div className="bg-white rounded-lg p-4 shadow-sm">
                             <h2 className="font-semibold text-gray-800 mb-3">
                                 Recent Gestures
                             </h2>
@@ -127,7 +127,7 @@ export function PoseDemo() {
                         </div>
 
                         {/* Current state */}
-                        <div className="bg-white rounded-lg p-4 shadow">
+                        <div className="bg-white rounded-lg p-4 shadow-sm">
                             <h2 className="font-semibold text-gray-800 mb-2">
                                 Current State
                             </h2>

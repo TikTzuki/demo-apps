@@ -76,7 +76,7 @@ export function CancelBookingModal({
                         value={nameInput}
                         onChange={(e) => setNameInput(e.target.value)}
                         placeholder={booking.bookerName}
-                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 outline-none transition-all focus:border-red-400 focus:ring-2 focus:ring-red-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-600 dark:focus:border-red-500 dark:focus:ring-red-900"
+                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 outline-hidden transition-all focus:border-red-400 focus:ring-2 focus:ring-red-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-600 dark:focus:border-red-500 dark:focus:ring-red-900"
                         autoFocus
                     />
                 </div>
