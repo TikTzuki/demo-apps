@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "be93d860-f8b1-4870-a4cf-bfb4559aebd9",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/candidate.json",
+  "output": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/cache-miss.html",
+  "specification": {
+    "sha256": "79b5408bddef72042aa60b3a7be19922785c6ff4ac87e69696ba35e80f853845",
+    "bytes": 3220
+  },
+  "artifact": {
+    "sha256": "125918ff3754bf84facf3fa69fdfd9d3cae18807ed1cd4c931343422e818dbb3",
+    "bytes": 923557
+  }
+}

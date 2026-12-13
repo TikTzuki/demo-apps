@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/candidate.json",
+    "sha256": "79b5408bddef72042aa60b3a7be19922785c6ff4ac87e69696ba35e80f853845",
+    "bytes": 3220
+  },
+  "artifact": {
+    "path": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/cache-miss.html",
+    "sha256": "125918ff3754bf84facf3fa69fdfd9d3cae18807ed1cd4c931343422e818dbb3",
+    "bytes": 923557
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/cache-miss.finalize.json",
+    "summaryReceipt": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/cache-miss.finalize-summary.json",
+    "browserCheckReceipt": "/Users/tiktuzki/Desktop/repos/personal/demo-apps/.archify/sequence-cache-miss-20261124-152633/cache-miss.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-24T08:26:33.270Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2301,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
